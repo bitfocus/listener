@@ -531,6 +531,7 @@ type SysInfo struct {
 	Memory       float64
 	MaxMemory    uint64
 	ProcessCount int
+	Disks        []DiskInfo
 }
 
 func getSystemInfo() (SysInfo, error) {
@@ -567,6 +568,15 @@ func getSystemInfo() (SysInfo, error) {
 		return info, err
 	}
 	info.ProcessCount = len(pids)
+
+	disks, err := localDisks()
+	if err != nil {
+		log.Printf("Error getting disk info: %v", err)
+	}
+	if disks == nil {
+		disks = []DiskInfo{} // send [] rather than null
+	}
+	info.Disks = disks
 	return info, nil
 }
 
@@ -1577,6 +1587,7 @@ func sendSysInfo(client *Client) bool {
 		"mem":       sysInfo.Memory,
 		"maxMem":    sysInfo.MaxMemory,
 		"processes": sysInfo.ProcessCount,
+		"disks":     sysInfo.Disks,
 	}); err != nil {
 		log.Printf("Error sending sysInfo update: %v", err)
 		return false
