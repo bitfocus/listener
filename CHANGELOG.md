@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/bitfocus/listener/compare/v1.2.0...v1.3.0) (2026-12-21)
+
+
+### Features
+
+* report local disk usage in sysInfo updates ([#33](https://github.com/bitfocus/listener/issues/33)) ([89a2f66](https://github.com/bitfocus/listener/commit/89a2f66c4d72eb4a1545af7e13af21401b3a1944)), refs [#31](https://github.com/bitfocus/listener/issues/31)
+
 ## [1.2.0](https://github.com/bitfocus/listener/compare/v1.1.0...v1.2.0) (2026-11-02)
 
 
