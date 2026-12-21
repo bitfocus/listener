@@ -175,8 +175,13 @@ Examples:
 
 ```json
 { "type": "mousePositionUpdate", "x": 100, "y": 200 }
-{ "type": "sysInfoUpdate", "cpu": 12.5, "maxCPU": 48.0, "mem": 8589934592, "maxMem": 17179869184, "processes": 412 }
+{ "type": "sysInfoUpdate", "cpu": 12.5, "maxCPU": 48.0, "mem": 8589934592, "maxMem": 17179869184, "processes": 412,
+  "disks": [ { "path": "/", "total": 994662584320, "used": 612345678901, "free": 382316905419, "usedPercent": 61.6 } ] }
 ```
+
+`disks` lists local volumes only: fixed and removable drive letters on Windows,
+`/` plus volumes under `/Volumes` on macOS. Network shares are left out. Values
+are bytes, and `used` is `total - free`.
 
 ---
 
